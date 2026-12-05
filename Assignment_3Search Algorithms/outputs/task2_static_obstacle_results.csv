@@ -1,0 +1,4 @@
+Density,Obstacle_Percentage,Actual_Obstacles,Path_Found,Path_Length,Mission_Success,Path_Efficiency,Execution_Time
+Low,15.0,744,True,138,1,1.0,0.010594
+Medium,30.0,1470,False,,0,0,3.7e-05
+High,45.0,2199,False,,0,0,5.9e-05

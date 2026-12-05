@@ -1,0 +1,483 @@
+@prefix ex: <http://example.org/university/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:Professor1 a ex:Professor ;
+    rdfs:label "Dr. Smith" ;
+    ex:belongsTo ex:ComputerScience ;
+    ex:designation "Professor" ;
+    ex:guides ex:Student1,
+        ex:Student17,
+        ex:Student9 ;
+    ex:teaches ex:AI,
+        ex:Robotics .
+
+ex:Professor2 a ex:Professor ;
+    rdfs:label "Dr. Johnson" ;
+    ex:belongsTo ex:ComputerScience ;
+    ex:designation "Professor" ;
+    ex:guides ex:Student10,
+        ex:Student18,
+        ex:Student2 ;
+    ex:teaches ex:ML,
+        ex:Signals .
+
+ex:Professor3 a ex:Professor ;
+    rdfs:label "Dr. Williams" ;
+    ex:belongsTo ex:InformationTechnology ;
+    ex:designation "Professor" ;
+    ex:guides ex:Student11,
+        ex:Student19,
+        ex:Student3 ;
+    ex:teaches ex:DS,
+        ex:Statistics .
+
+ex:Professor4 a ex:Professor ;
+    rdfs:label "Dr. Brown" ;
+    ex:belongsTo ex:Electronics ;
+    ex:designation "Professor" ;
+    ex:guides ex:Student12,
+        ex:Student20,
+        ex:Student4 ;
+    ex:teaches ex:DBMS,
+        ex:LinearAlgebra .
+
+ex:Professor5 a ex:Professor ;
+    rdfs:label "Dr. Davis" ;
+    ex:belongsTo ex:MechanicalEngineering ;
+    ex:designation "Professor" ;
+    ex:guides ex:Student13,
+        ex:Student5 ;
+    ex:teaches ex:CN .
+
+ex:Professor6 a ex:Professor ;
+    rdfs:label "Dr. Miller" ;
+    ex:belongsTo ex:Mathematics ;
+    ex:designation "Professor" ;
+    ex:guides ex:Student14,
+        ex:Student6 ;
+    ex:teaches ex:OS .
+
+ex:Professor7 a ex:Professor ;
+    rdfs:label "Dr. Wilson" ;
+    ex:belongsTo ex:ComputerScience ;
+    ex:designation "Professor" ;
+    ex:guides ex:Student15,
+        ex:Student7 ;
+    ex:teaches ex:SE .
+
+ex:Professor8 a ex:Professor ;
+    rdfs:label "Dr. Taylor" ;
+    ex:belongsTo ex:InformationTechnology ;
+    ex:designation "Professor" ;
+    ex:guides ex:Student16,
+        ex:Student8 ;
+    ex:teaches ex:Python .
+
+ex:belongsTo a owl:ObjectProperty ;
+    rdfs:domain ex:Person ;
+    rdfs:range ex:Department .
+
+ex:enrolledIn a owl:ObjectProperty ;
+    rdfs:domain ex:Student ;
+    rdfs:range ex:Course .
+
+ex:guides a owl:ObjectProperty ;
+    rdfs:domain ex:Professor ;
+    rdfs:range ex:Student .
+
+ex:hasSkill a owl:ObjectProperty ;
+    rdfs:domain ex:Person ;
+    rdfs:range ex:Skill .
+
+ex:prerequisite a owl:ObjectProperty ;
+    rdfs:domain ex:Course ;
+    rdfs:range ex:Course .
+
+ex:teaches a owl:ObjectProperty ;
+    rdfs:domain ex:Professor ;
+    rdfs:range ex:Course .
+
+ex:worksOn a owl:ObjectProperty ;
+    rdfs:domain ex:Person ;
+    rdfs:range ex:ResearchProject .
+
+ex:Student1 a ex:Student ;
+    rdfs:label "Alice" ;
+    ex:belongsTo ex:ComputerScience ;
+    ex:enrolledIn ex:AI,
+        ex:DBMS,
+        ex:SE ;
+    ex:hasSkill ex:Skill1,
+        ex:Skill4 ;
+    ex:worksOn ex:Project1 ;
+    ex:year 1 .
+
+ex:Student10 a ex:Student ;
+    rdfs:label "Julia" ;
+    ex:belongsTo ex:InformationTechnology ;
+    ex:enrolledIn ex:AI,
+        ex:DBMS,
+        ex:Signals ;
+    ex:hasSkill ex:Skill2,
+        ex:Skill5 ;
+    ex:worksOn ex:Project4 ;
+    ex:year 2 .
+
+ex:Student11 a ex:Student ;
+    rdfs:label "Kevin" ;
+    ex:belongsTo ex:ComputerScience ;
+    ex:enrolledIn ex:CN,
+        ex:ML,
+        ex:Statistics ;
+    ex:hasSkill ex:Skill3,
+        ex:Skill6 ;
+    ex:worksOn ex:Project5 ;
+    ex:year 3 .
+
+ex:Student12 a ex:Student ;
+    rdfs:label "Laura" ;
+    ex:belongsTo ex:Electronics ;
+    ex:enrolledIn ex:DS,
+        ex:LinearAlgebra,
+        ex:OS ;
+    ex:hasSkill ex:Skill4,
+        ex:Skill7 ;
+    ex:worksOn ex:Project6 ;
+    ex:year 4 .
+
+ex:Student13 a ex:Student ;
+    rdfs:label "Michael" ;
+    ex:belongsTo ex:MechanicalEngineering ;
+    ex:enrolledIn ex:AI,
+        ex:DBMS,
+        ex:SE ;
+    ex:hasSkill ex:Skill5,
+        ex:Skill8 ;
+    ex:worksOn ex:Project1 ;
+    ex:year 1 .
+
+ex:Student14 a ex:Student ;
+    rdfs:label "Nina" ;
+    ex:belongsTo ex:Mathematics ;
+    ex:enrolledIn ex:CN,
+        ex:ML,
+        ex:Python ;
+    ex:hasSkill ex:Skill1,
+        ex:Skill6 ;
+    ex:worksOn ex:Project2 ;
+    ex:year 2 .
+
+ex:Student15 a ex:Student ;
+    rdfs:label "Oliver" ;
+    ex:belongsTo ex:InformationTechnology ;
+    ex:enrolledIn ex:DS,
+        ex:OS,
+        ex:Robotics ;
+    ex:hasSkill ex:Skill2,
+        ex:Skill7 ;
+    ex:worksOn ex:Project3 ;
+    ex:year 3 .
+
+ex:Student16 a ex:Student ;
+    rdfs:label "Priya" ;
+    ex:belongsTo ex:ComputerScience ;
+    ex:enrolledIn ex:DBMS,
+        ex:SE,
+        ex:Signals ;
+    ex:hasSkill ex:Skill3,
+        ex:Skill8 ;
+    ex:worksOn ex:Project4 ;
+    ex:year 4 .
+
+ex:Student17 a ex:Student ;
+    rdfs:label "Quinn" ;
+    ex:belongsTo ex:Electronics ;
+    ex:enrolledIn ex:CN,
+        ex:Python,
+        ex:Statistics ;
+    ex:hasSkill ex:Skill1,
+        ex:Skill4 ;
+    ex:worksOn ex:Project5 ;
+    ex:year 1 .
+
+ex:Student18 a ex:Student ;
+    rdfs:label "Rahul" ;
+    ex:belongsTo ex:MechanicalEngineering ;
+    ex:enrolledIn ex:LinearAlgebra,
+        ex:OS,
+        ex:Robotics ;
+    ex:hasSkill ex:Skill2,
+        ex:Skill5 ;
+    ex:worksOn ex:Project6 ;
+    ex:year 2 .
+
+ex:Student19 a ex:Student ;
+    rdfs:label "Sara" ;
+    ex:belongsTo ex:Mathematics ;
+    ex:enrolledIn ex:AI,
+        ex:SE,
+        ex:Signals ;
+    ex:hasSkill ex:Skill3,
+        ex:Skill6 ;
+    ex:worksOn ex:Project1 ;
+    ex:year 3 .
+
+ex:Student2 a ex:Student ;
+    rdfs:label "Bob" ;
+    ex:belongsTo ex:Electronics ;
+    ex:enrolledIn ex:CN,
+        ex:ML,
+        ex:Python ;
+    ex:hasSkill ex:Skill2,
+        ex:Skill5 ;
+    ex:worksOn ex:Project2 ;
+    ex:year 2 .
+
+ex:Student20 a ex:Student ;
+    rdfs:label "Thomas" ;
+    ex:belongsTo ex:InformationTechnology ;
+    ex:enrolledIn ex:ML,
+        ex:Python,
+        ex:Statistics ;
+    ex:hasSkill ex:Skill4,
+        ex:Skill7 ;
+    ex:worksOn ex:Project2 ;
+    ex:year 4 .
+
+ex:Student3 a ex:Student ;
+    rdfs:label "Charlie" ;
+    ex:belongsTo ex:MechanicalEngineering ;
+    ex:enrolledIn ex:DS,
+        ex:OS,
+        ex:Robotics ;
+    ex:hasSkill ex:Skill3,
+        ex:Skill6 ;
+    ex:worksOn ex:Project3 ;
+    ex:year 3 .
+
+ex:Student4 a ex:Student ;
+    rdfs:label "Diana" ;
+    ex:belongsTo ex:Mathematics ;
+    ex:enrolledIn ex:DBMS,
+        ex:SE,
+        ex:Signals ;
+    ex:hasSkill ex:Skill4,
+        ex:Skill7 ;
+    ex:worksOn ex:Project4 ;
+    ex:year 4 .
+
+ex:Student5 a ex:Student ;
+    rdfs:label "Ethan" ;
+    ex:belongsTo ex:InformationTechnology ;
+    ex:enrolledIn ex:CN,
+        ex:Python,
+        ex:Statistics ;
+    ex:hasSkill ex:Skill5,
+        ex:Skill8 ;
+    ex:worksOn ex:Project5 ;
+    ex:year 1 .
+
+ex:Student6 a ex:Student ;
+    rdfs:label "Fiona" ;
+    ex:belongsTo ex:ComputerScience ;
+    ex:enrolledIn ex:LinearAlgebra,
+        ex:OS,
+        ex:Robotics ;
+    ex:hasSkill ex:Skill1,
+        ex:Skill6 ;
+    ex:worksOn ex:Project6 ;
+    ex:year 2 .
+
+ex:Student7 a ex:Student ;
+    rdfs:label "George" ;
+    ex:belongsTo ex:Electronics ;
+    ex:enrolledIn ex:AI,
+        ex:SE,
+        ex:Signals ;
+    ex:hasSkill ex:Skill2,
+        ex:Skill7 ;
+    ex:worksOn ex:Project1 ;
+    ex:year 3 .
+
+ex:Student8 a ex:Student ;
+    rdfs:label "Hannah" ;
+    ex:belongsTo ex:MechanicalEngineering ;
+    ex:enrolledIn ex:ML,
+        ex:Python,
+        ex:Statistics ;
+    ex:hasSkill ex:Skill3,
+        ex:Skill8 ;
+    ex:worksOn ex:Project2 ;
+    ex:year 4 .
+
+ex:Student9 a ex:Student ;
+    rdfs:label "Ian" ;
+    ex:belongsTo ex:Mathematics ;
+    ex:enrolledIn ex:DS,
+        ex:LinearAlgebra,
+        ex:Robotics ;
+    ex:hasSkill ex:Skill1,
+        ex:Skill4 ;
+    ex:worksOn ex:Project3 ;
+    ex:year 1 .
+
+ex:Project3 a ex:ResearchProject ;
+    rdfs:label "Autonomous Vehicles" .
+
+ex:Project4 a ex:ResearchProject ;
+    rdfs:label "Data Analytics" .
+
+ex:Project5 a ex:ResearchProject ;
+    rdfs:label "Renewable Energy" .
+
+ex:Project6 a ex:ResearchProject ;
+    rdfs:label "Cybersecurity" .
+
+ex:Project1 a ex:ResearchProject ;
+    rdfs:label "AI Research" .
+
+ex:Project2 a ex:ResearchProject ;
+    rdfs:label "Smart Healthcare" .
+
+ex:Skill8 a ex:Skill ;
+    rdfs:label "Cloud Computing" .
+
+ex:DS a ex:Course ;
+    rdfs:label "Data Science" ;
+    ex:belongsTo ex:ComputerScience ;
+    ex:code "DS" ;
+    ex:credits 3 ;
+    ex:prerequisite ex:Statistics .
+
+ex:Person a owl:Class ;
+    rdfs:label "Person" .
+
+ex:Skill1 a ex:Skill ;
+    rdfs:label "Python" .
+
+ex:Skill2 a ex:Skill ;
+    rdfs:label "Machine Learning" .
+
+ex:Skill3 a ex:Skill ;
+    rdfs:label "SQL" .
+
+ex:Skill5 a ex:Skill ;
+    rdfs:label "Java" .
+
+ex:Skill6 a ex:Skill ;
+    rdfs:label "Robotics" .
+
+ex:Skill7 a ex:Skill ;
+    rdfs:label "Statistics" .
+
+ex:CN a ex:Course ;
+    rdfs:label "Computer Networks" ;
+    ex:belongsTo ex:ComputerScience ;
+    ex:code "CN" ;
+    ex:credits 3 .
+
+ex:DBMS a ex:Course ;
+    rdfs:label "Database Management" ;
+    ex:belongsTo ex:ComputerScience ;
+    ex:code "DBMS" ;
+    ex:credits 4 .
+
+ex:Department a owl:Class ;
+    rdfs:label "Department" .
+
+ex:Electronics a ex:Department ;
+    rdfs:label "Electronics" .
+
+ex:ML a ex:Course ;
+    rdfs:label "Machine Learning" ;
+    ex:belongsTo ex:ComputerScience ;
+    ex:code "ML" ;
+    ex:credits 4 ;
+    ex:prerequisite ex:LinearAlgebra,
+        ex:Statistics .
+
+ex:MechanicalEngineering a ex:Department ;
+    rdfs:label "Mechanical Engineering" .
+
+ex:OS a ex:Course ;
+    rdfs:label "Operating Systems" ;
+    ex:belongsTo ex:ComputerScience ;
+    ex:code "OS" ;
+    ex:credits 4 .
+
+ex:Robotics a ex:Course ;
+    rdfs:label "Robotics" ;
+    ex:belongsTo ex:MechanicalEngineering ;
+    ex:code "Robotics" ;
+    ex:credits 4 ;
+    ex:prerequisite ex:AI .
+
+ex:Signals a ex:Course ;
+    rdfs:label "Signal Processing" ;
+    ex:belongsTo ex:Electronics ;
+    ex:code "Signals" ;
+    ex:credits 3 ;
+    ex:prerequisite ex:LinearAlgebra .
+
+ex:Skill4 a ex:Skill ;
+    rdfs:label "Data Analysis" .
+
+ex:AI a ex:Course ;
+    rdfs:label "Artificial Intelligence" ;
+    ex:belongsTo ex:ComputerScience ;
+    ex:code "AI" ;
+    ex:credits 4 ;
+    ex:prerequisite ex:Python .
+
+ex:LinearAlgebra a ex:Course ;
+    rdfs:label "Linear Algebra" ;
+    ex:belongsTo ex:Mathematics ;
+    ex:code "LinearAlgebra" ;
+    ex:credits 3 .
+
+ex:Mathematics a ex:Department ;
+    rdfs:label "Mathematics" .
+
+ex:ResearchProject a owl:Class ;
+    rdfs:label "Research Project" .
+
+ex:SE a ex:Course ;
+    rdfs:label "Software Engineering" ;
+    ex:belongsTo ex:InformationTechnology ;
+    ex:code "SE" ;
+    ex:credits 3 .
+
+ex:InformationTechnology a ex:Department ;
+    rdfs:label "Information Technology" .
+
+ex:Python a ex:Course ;
+    rdfs:label "Python Programming" ;
+    ex:belongsTo ex:InformationTechnology ;
+    ex:code "Python" ;
+    ex:credits 3 .
+
+ex:Statistics a ex:Course ;
+    rdfs:label "Applied Statistics" ;
+    ex:belongsTo ex:Mathematics ;
+    ex:code "Statistics" ;
+    ex:credits 3 .
+
+ex:Skill a owl:Class ;
+    rdfs:label "Skill" .
+
+ex:Professor a owl:Class ;
+    rdfs:label "Professor" ;
+    rdfs:subClassOf ex:Person .
+
+ex:ComputerScience a ex:Department ;
+    rdfs:label "Computer Science" .
+
+ex:Course a owl:Class ;
+    rdfs:label "Course" .
+
+ex:Student a owl:Class ;
+    rdfs:label "Student" ;
+    rdfs:subClassOf ex:Person .
+

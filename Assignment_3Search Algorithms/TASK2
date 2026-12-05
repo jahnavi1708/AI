@@ -1,0 +1,178 @@
+
+from pathlib import Path
+import heapq
+import time
+import csv
+import numpy as np
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+BASE_DIR = Path(__file__).resolve().parent
+OUTPUT_DIR = BASE_DIR / "outputs"
+OUTPUT_DIR.mkdir(exist_ok=True)
+
+SIZE = 70
+DENSITIES = {
+    "Low": 0.15,
+    "Medium": 0.30,
+    "High": 0.45
+}
+RANDOM_SEED = 42
+
+
+def heuristic(a, b):
+    """Manhattan distance for four-direction movement."""
+    return abs(a[0] - b[0]) + abs(a[1] - b[1])
+
+
+def astar(grid, start, goal):
+    rows, cols = grid.shape
+
+    if grid[start] == 1 or grid[goal] == 1:
+        return None
+
+    open_list = [(heuristic(start, goal), 0, start)]
+    came_from = {}
+    g_cost = {start: 0}
+
+    while open_list:
+        _, current_cost, current = heapq.heappop(open_list)
+
+        if current_cost != g_cost.get(current):
+            continue
+
+        if current == goal:
+            path = [current]
+            while current in came_from:
+                current = came_from[current]
+                path.append(current)
+            return path[::-1]
+
+        x, y = current
+
+        neighbors = [
+            (x + 1, y),
+            (x - 1, y),
+            (x, y + 1),
+            (x, y - 1)
+        ]
+
+        for neighbor in neighbors:
+            nx, ny = neighbor
+
+            if not (0 <= nx < rows and 0 <= ny < cols):
+                continue
+
+            if grid[nx, ny] == 1:
+                continue
+
+            new_cost = current_cost + 1
+
+            if new_cost < g_cost.get(neighbor, float("inf")):
+                g_cost[neighbor] = new_cost
+                came_from[neighbor] = current
+
+                f_cost = new_cost + heuristic(neighbor, goal)
+                heapq.heappush(
+                    open_list,
+                    (f_cost, new_cost, neighbor)
+                )
+
+    return None
+
+
+def generate_grid(density, rng):
+    grid = (rng.random((SIZE, SIZE)) < density).astype(np.uint8)
+
+    grid[0, 0] = 0
+    grid[SIZE - 1, SIZE - 1] = 0
+
+    return grid
+
+
+def run_experiment(name, density, rng):
+    grid = generate_grid(density, rng)
+
+    start = (0, 0)
+    goal = (SIZE - 1, SIZE - 1)
+
+    start_time = time.perf_counter()
+    path = astar(grid, start, goal)
+    execution_time = time.perf_counter() - start_time
+
+    path_found = path is not None
+    path_length = len(path) - 1 if path_found else None
+
+    shortest_possible = 2 * (SIZE - 1)
+
+    if path_found and path_length > 0:
+        efficiency = shortest_possible / path_length
+    else:
+        efficiency = 0
+
+    result = {
+        "Density": name,
+        "Obstacle_Percentage": density * 100,
+        "Actual_Obstacles": int(grid.sum()),
+        "Path_Found": path_found,
+        "Path_Length": path_length,
+        "Mission_Success": int(path_found),
+        "Path_Efficiency": round(efficiency, 4),
+        "Execution_Time": round(execution_time, 6)
+    }
+
+    print("\n", "=" * 40)
+    print(name, "Obstacle Density")
+    print("=" * 40)
+
+    for key, value in result.items():
+        print(f"{key}: {value}")
+
+    fig, ax = plt.subplots(figsize=(7, 7))
+    ax.imshow(grid, cmap="gray_r", origin="upper")
+
+    if path:
+        ax.plot(
+            [p[1] for p in path],
+            [p[0] for p in path],
+            linewidth=1.8,
+            label="A* Path"
+        )
+
+    ax.scatter(0, 0, s=65, label="Start")
+    ax.scatter(SIZE - 1, SIZE - 1, s=65, label="Goal")
+
+    ax.set_title(f"A* Path: {name} Obstacle Density")
+    ax.set_xlabel("Column")
+    ax.set_ylabel("Row")
+    ax.legend()
+
+    fig.tight_layout()
+    fig.savefig(OUTPUT_DIR / f"task2_{name.lower()}_path.png", dpi=150)
+    plt.close(fig)
+
+    return result
+
+
+def main():
+    rng = np.random.default_rng(RANDOM_SEED)
+
+    results = []
+
+    for name, density in DENSITIES.items():
+        result = run_experiment(name, density, rng)
+        results.append(result)
+
+    csv_path = OUTPUT_DIR / "task2_static_obstacle_results.csv"
+
+    with open(csv_path, "w", newline="", encoding="utf-8") as file:
+        writer = csv.DictWriter(file, fieldnames=results[0].keys())
+        writer.writeheader()
+        writer.writerows(results)
+
+    print("\nAll results saved in:", OUTPUT_DIR)
+
+
+if __name__ == "__main__":
+    main()

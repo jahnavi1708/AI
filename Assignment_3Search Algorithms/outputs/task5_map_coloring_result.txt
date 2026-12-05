@@ -1,0 +1,40 @@
+TELANGANA DISTRICT GRAPH COLORING
+========================================
+Adilabad                       : Red
+Bhadradri Kothagudem           : Red
+Hanamkonda                     : Blue
+Hyderabad                      : Blue
+Jagtial                        : Red
+Jangaon                        : Green
+Jayashankar Bhupalpally        : Red
+Jogulamba Gadwal               : Green
+Kamareddy                      : Green
+Karimnagar                     : Green
+Khammam                        : Green
+Komaram Bheem Asifabad         : Blue
+Mahabubabad                    : Blue
+Mahabubnagar                   : Green
+Mancherial                     : Green
+Medak                          : Blue
+Medchal-Malkajgiri             : Red
+Mulugu                         : Blue
+Nagarkurnool                   : Red
+Nalgonda                       : Green
+Narayanpet                     : Red
+Nirmal                         : Blue
+Nizamabad                      : Yellow
+Peddapalli                     : Blue
+Rajanna Sircilla               : Blue
+Rangareddy                     : Green
+Sangareddy                     : Red
+Siddipet                       : Red
+Suryapet                       : Red
+Vikarabad                      : Blue
+Wanaparthy                     : Blue
+Warangal                       : Green
+Yadadri Bhuvanagiri            : Blue
+
+Total districts colored: 33
+Colors used: 4
+Solution valid: True
+Note: This is a schematic graph based on the supplied adjacency assumptions, not an authoritative geographical boundary map.
